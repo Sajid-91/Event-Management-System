@@ -1,0 +1,46 @@
+TOTAL PROJECT STRUCTURE
+
+Event-Management-System/
+|
+|-- README.md
+|
+|-- docs/
+|   |-- FULL_REPORT_BODY.txt
+|   |-- FULL_PROJECT_STRUCTURE.txt
+|   `-- MEMBER1_SCREENSHOT_CHECKLIST.txt
+|
+|-- src/
+|   |-- auth.cpp              <- MEMBER 1: COMPLETE
+|   |-- auth.h                <- MEMBER 1: COMPLETE
+|   |-- events.cpp            <- MEMBER 1: COMPLETE
+|   |-- events.h              <- MEMBER 1: COMPLETE
+|   |-- main.cpp              <- MEMBER 1: COMPLETE FOR CURRENT MVP
+|   |-- registration.cpp      <- MEMBER 2: BLANK
+|   `-- registration.h        <- MEMBER 2: BLANK
+|
+|-- data/
+|   |-- users.csv             <- MEMBER 1
+|   |-- events.csv            <- MEMBER 1
+|   `-- registrations.csv     <- MEMBER 2: BLANK
+|
+|-- assets/
+|   `-- README.md
+|
+`-- screenshots/
+    `-- README.md
+
+GITHUB BRANCHES
+
+main
+|-- member1-event
+`-- member2-registration
+
+MEMBER 1:
+Login + Event Management
+
+MEMBER 2:
+Registration + Participant Management
+
+IMPORTANT:
+There are exactly 2 members.
+There is no third member and no third branch.
