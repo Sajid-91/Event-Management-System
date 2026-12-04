@@ -7,6 +7,7 @@
 class Database {
 private:
     MYSQL* connection;
+    friend class QueryExecutor;
 
 public:
     Database();
