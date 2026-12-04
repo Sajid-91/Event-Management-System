@@ -7,7 +7,11 @@
 class Database {
 private:
     MYSQL* connection;
+
     friend class QueryExecutor;
+    friend class UserManager;
+    friend class EventManager;
+    friend class RegistrationManager;
 
 public:
     Database();
@@ -17,6 +21,10 @@ public:
     void disconnect();
 
     bool isConnected();
+
+    MYSQL* getConnection() {
+        return connection;
+    }
 };
 
 #endif
