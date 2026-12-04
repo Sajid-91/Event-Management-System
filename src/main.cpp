@@ -220,7 +220,6 @@ void organizerMenu(
 }
 
 int main() {
-
     Database db;
 
     if (!db.connect()) {
@@ -248,7 +247,6 @@ int main() {
         choice = getChoice();
 
         if (choice == 1) {
-
             string name = getText("Name: ");
             string email = getText("Email: ");
             string password = getText("Password: ");
@@ -273,9 +271,7 @@ int main() {
 
             users.registerUser(name, email, password, role);
         }
-
         else if (choice == 2) {
-
             string email = getText("Email: ");
             string password = getText("Password: ");
 
@@ -285,7 +281,6 @@ int main() {
             if (users.loginUser(
                 email, password, userId, name, role
             )) {
-
                 string token = auth.createSession(
                     userId, name, role
                 );
@@ -310,11 +305,9 @@ int main() {
                 }
             }
         }
-
         else if (choice == 0) {
             cout << "Thank you for using Campus Event Management System!\n";
         }
-
         else {
             cout << "Invalid choice!\n";
         }

@@ -1,0 +1,41 @@
+MEMBER 1 SCREENSHOT CHECKLIST
+
+PROGRAM
+1. Project folder structure
+2. users.csv
+3. events.csv
+4. auth.h
+5. auth.cpp
+6. events.h
+7. events.cpp
+8. main.cpp
+9. Compile command
+10. Program starts
+11. Successful organizer login
+12. Organizer menu
+13. View Events
+14. Event Details
+15. Add Event
+16. Updated Event
+17. Deleted Event
+
+GIT
+18. git init
+19. git add .
+20. git commit -m "Initial project setup"
+21. GitHub repository
+22. git remote add origin ...
+23. git push main
+24. git checkout -b member1-event
+25. git branch
+26. git add .
+27. git commit -m "Add event management features"
+28. git push -u origin member1-event
+29. GitHub branch
+30. Pull Request: member1-event -> main
+31. PR opened
+32. PR merged
+33. Final main branch
+
+Only Member 1's branch is shown for Member 1 screenshots.
+No third-member branch is required.

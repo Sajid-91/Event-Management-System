@@ -1,0 +1,333 @@
+EVENT MANAGEMENT SYSTEM
+Software Engineering Sessional - Lab 2
+
+Section: B
+Batch: 2nd 30
+Group: 01
+Team Size: 2 Members
+Selected Process Model: RAD
+Implementation Language: C++
+
+==================================================
+1. PROJECT OVERVIEW
+==================================================
+
+The Event Management System is a simple console-based system for managing university events.
+
+An organizer can log in and add, view, update, and delete events. Participants will later be able to register for events and view participant information.
+
+The project is intentionally simple and beginner-friendly.
+
+==================================================
+2. PROBLEM STATEMENT
+==================================================
+
+Managing university event information manually can be difficult. Event names, dates, times, venues, and descriptions may become confusing when they are stored or managed manually.
+
+This system provides a simple way to manage event information using a C++ console application and CSV files.
+
+==================================================
+3. OBJECTIVES
+==================================================
+
+- Manage university event information.
+- Allow an organizer to add events.
+- Allow an organizer to view events.
+- Allow an organizer to update events.
+- Allow an organizer to delete events.
+- Keep data in simple CSV files.
+- Build a small working MVP.
+- Practice Git and GitHub collaboration.
+
+==================================================
+4. STAKEHOLDERS
+==================================================
+
+1. Event Organizer
+2. Event Participant
+3. University/Department
+
+==================================================
+5. SCOPE
+==================================================
+
+The system covers event management and event registration.
+
+Member 1 develops:
+- Login
+- Event management
+- Organizer menu
+
+Member 2 develops:
+- Event registration
+- Participant management
+- Participant menu
+
+==================================================
+6. FUNCTIONAL REQUIREMENTS
+==================================================
+
+1. User Login
+2. Add Event
+3. View Events
+4. View Event Details
+5. Update Event
+6. Delete Event
+7. Register for Event
+8. View Participants
+9. Search Event
+10. Dashboard/Menu
+
+==================================================
+7. NON-FUNCTIONAL REQUIREMENTS
+==================================================
+
+1. Easy to use
+2. Fast
+3. Secure
+4. Reliable
+5. Simple
+6. Maintainable
+7. Available
+8. Portable
+
+==================================================
+8. USER STORIES
+==================================================
+
+1. As an organizer, I want to add an event so participants can see it.
+
+2. As a participant, I want to view events so I can choose an event.
+
+3. As a participant, I want to register for an event.
+
+4. As an organizer, I want to update event information so the information stays correct.
+
+5. As an organizer, I want to see participants so I can manage the event.
+
+==================================================
+9. ASSUMPTIONS
+==================================================
+
+- Users provide correct information.
+- The system is used as a small university project.
+- CSV files are enough for the MVP.
+- The system is used from a terminal/console.
+
+==================================================
+10. CONSTRAINTS
+==================================================
+
+- Console-based application.
+- Simple CSV data storage.
+- Small two-member team.
+- Limited project time.
+- No complex database is used in the MVP.
+
+==================================================
+11. SELECTED PROCESS MODEL: RAD
+==================================================
+
+RAD means Rapid Application Development.
+
+RAD is selected because the project is small and can be developed quickly. Features can be built, tested, and improved during development.
+
+Basic RAD flow:
+
+Requirements
+    ->
+Design
+    ->
+Build
+    ->
+Test
+    ->
+Feedback
+    ->
+Improve
+
+==================================================
+12. WHY RAD?
+==================================================
+
+- Fast development
+- Easy to change requirements
+- Frequent testing
+- Suitable for small projects
+- Easy to divide work between two members
+
+==================================================
+13. WHY NOT WATERFALL?
+==================================================
+
+Waterfall is less suitable because it follows a more fixed sequence. If requirements change later, making changes can be harder.
+
+RAD is better for this project because the team can develop a feature and improve it quickly.
+
+==================================================
+14. WHY NOT SPIRAL?
+==================================================
+
+Spiral is less suitable because it is mainly useful for larger and higher-risk projects where risk analysis is very important.
+
+This project is small and low-risk, so RAD is simpler.
+
+==================================================
+15. MVP
+==================================================
+
+The Minimum Viable Product contains the essential functions:
+
+- Login
+- Organizer Menu
+- Add Event
+- View Events
+- View Event Details
+- Update Event
+- Delete Event
+- Event Registration
+- Participant List
+
+==================================================
+16. SIMPLE DATA DESIGN
+==================================================
+
+users.csv
+
+username,password,role
+
+events.csv
+
+event_id,name,date,time,venue,description
+
+registrations.csv
+
+registration_id,username,event_id
+
+==================================================
+17. TEAM WORK DISTRIBUTION
+==================================================
+
+MEMBER 1
+
+Files:
+- auth.cpp
+- auth.h
+- events.cpp
+- events.h
+- main.cpp
+
+Responsibilities:
+- Login
+- Organizer menu
+- Add event
+- View events
+- Event details
+- Update event
+- Delete event
+
+Branch:
+member1-event
+
+MEMBER 2
+
+Files:
+- registration.cpp
+- registration.h
+- Later changes to main.cpp for participant menu
+
+Responsibilities:
+- Event registration
+- Participant list
+- Participant menu
+- Registration data
+
+Branch:
+member2-registration
+
+==================================================
+18. GITHUB STRUCTURE
+==================================================
+
+main
+|
+|-- member1-event
+|
+`-- member2-registration
+
+There are exactly two members and two feature branches.
+
+No third-member branch is used.
+
+==================================================
+19. PROJECT FILE STRUCTURE
+==================================================
+
+Event-Management-System/
+|
+|-- README.md
+|-- docs/
+|-- src/
+|-- data/
+|-- assets/
+`-- screenshots/
+
+==================================================
+20. MEMBER 1 GITHUB WORKFLOW
+==================================================
+
+1. Create project files.
+2. Open Git Bash.
+3. Run git init.
+4. Add files.
+5. Make initial commit.
+6. Create GitHub repository.
+7. Connect remote.
+8. Push main.
+9. Create member1-event branch.
+10. Commit Member 1 work.
+11. Push branch.
+12. Create Pull Request.
+13. Merge Pull Request into main.
+
+==================================================
+21. MEMBER 2 GITHUB WORKFLOW
+==================================================
+
+1. Clone/pull the same repository.
+2. Create member2-registration branch.
+3. Add registration files and features.
+4. Commit changes.
+5. Push branch.
+6. Create Pull Request.
+7. Merge into main.
+
+==================================================
+22. CHALLENGES
+==================================================
+
+- Understanding C++ file handling.
+- Working with CSV files.
+- Learning Git commands.
+- Managing two feature branches.
+- Combining work from two computers.
+
+==================================================
+23. FUTURE IMPROVEMENTS
+==================================================
+
+- Use a real database.
+- Add a graphical interface.
+- Add better input validation.
+- Add event search.
+- Add participant notifications.
+
+==================================================
+24. CONCLUSION
+==================================================
+
+The Event Management System is a simple C++ project that demonstrates software engineering concepts, the RAD process model, basic file handling, and GitHub collaboration.
+
+The work is divided between two members. Member 1 handles login and event management, while Member 2 handles registration and participant management.
+
+==================================================
