@@ -1,16 +1,22 @@
-
 #ifndef USER_MANAGER_H
 #define USER_MANAGER_H
 
 #include "Database.h"
+#include "PasswordHashingStrategy.h"
 #include <string>
 
 class UserManager {
 private:
     Database& db;
 
+    SodiumPasswordHashingStrategy defaultStrategy;
+    PasswordHashingStrategy* hashingStrategy;
+
 public:
-    UserManager(Database& database);
+    UserManager(
+        Database& database,
+        PasswordHashingStrategy* strategy = nullptr
+    );
 
     bool registerUser(
         const std::string& name,
@@ -27,7 +33,6 @@ public:
         std::string& role
     );
 
-    // View user profile
     bool getUserProfile(
         int userId,
         std::string& name,
@@ -35,7 +40,6 @@ public:
         std::string& role
     );
 
-    // Update user profile
     bool updateUserProfile(
         int userId,
         const std::string& name,

@@ -12,7 +12,7 @@ int main() {
     int passed = 0;
     int failed = 0;
 
-    Database db;
+    Database& db = Database::getInstance();
 
     if (!db.connect()) {
         cout << "Database connection failed!" << endl;

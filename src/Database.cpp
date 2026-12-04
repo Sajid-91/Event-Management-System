@@ -11,6 +11,12 @@ Database::~Database() {
     disconnect();
 }
 
+// Singleton: returns the one shared Database instance
+Database& Database::getInstance() {
+    static Database instance;
+    return instance;
+}
+
 bool Database::connect() {
     if (connection == nullptr) {
         cout << "Database initialization failed!" << endl;

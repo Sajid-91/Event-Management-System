@@ -1,6 +1,6 @@
 
 #include "UserManager.h"
-#include "PasswordHasher.h"
+#include "PasswordHashingStrategy.h"
 #include "InputValidator.h"
 
 #include <mysql.h>
@@ -10,8 +10,8 @@
 
 using namespace std;
 
-UserManager::UserManager(Database& database)
-    : db(database) {
+UserManager::UserManager(Database& database, PasswordHashingStrategy* strategy)
+    : db(database), defaultStrategy(), hashingStrategy(strategy != nullptr ? strategy : &defaultStrategy) {
 }
 
 // ==========================================
@@ -52,7 +52,7 @@ bool UserManager::registerUser(
     string passwordHash;
 
     try {
-        passwordHash = PasswordHasher::hashPassword(password);
+        passwordHash = hashingStrategy->hashPassword(password);
     }
     catch (const exception& error) {
         cerr << "Password hashing error: "
@@ -250,7 +250,7 @@ bool UserManager::loginUser(
     string hash(storedHash, hashLength);
 
     try {
-        if (!PasswordHasher::verifyPassword(password, hash)) {
+        if (!hashingStrategy->verifyPassword(password, hash)) {
             cout << "Invalid email or password!" << endl;
             return false;
         }

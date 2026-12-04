@@ -7,7 +7,7 @@ using namespace std;
 
 int main() {
 
-    Database db;
+    Database& db = Database::getInstance();
 
     if (!db.connect()) {
         cout << "Database connection failed!" << endl;
