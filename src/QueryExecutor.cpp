@@ -1,11 +1,9 @@
-
 #include "QueryExecutor.h"
 #include <iostream>
-#include <mysql.h>
 
 using namespace std;
 
-QueryExecutor::QueryExecutor(Database& database)
+QueryExecutor::QueryExecutor(IDatabase& database)
     : db(database) {
 }
 
@@ -17,9 +15,9 @@ bool QueryExecutor::executeQuery(const string& query) {
         return false;
     }
 
-    if (mysql_query(db.connection, query.c_str()) != 0) {
+    if (!db.execute(query)) {
         cout << "SQL Query Failed: "
-             << mysql_error(db.connection) << endl;
+             << db.getLastError() << endl;
         return false;
     }
 
@@ -35,9 +33,9 @@ bool QueryExecutor::insertData(const string& query) {
         return false;
     }
 
-    if (mysql_query(db.connection, query.c_str()) != 0) {
+    if (!db.execute(query)) {
         cout << "Data insertion failed: "
-             << mysql_error(db.connection) << endl;
+             << db.getLastError() << endl;
         return false;
     }
 
@@ -53,28 +51,19 @@ void QueryExecutor::retrieveData(const string& query) {
         return;
     }
 
-    if (mysql_query(db.connection, query.c_str()) != 0) {
-        cout << "Data retrieval failed: "
-             << mysql_error(db.connection) << endl;
-        return;
-    }
+    vector<vector<string>> rows = db.retrieve(query);
 
-    MYSQL_RES* result = mysql_store_result(db.connection);
-
-    if (result == nullptr) {
+    if (rows.empty()) {
         cout << "No result returned: "
-             << mysql_error(db.connection) << endl;
+             << db.getLastError() << endl;
         return;
     }
 
-    MYSQL_ROW row;
+    for (const auto& row : rows) {
 
-    while ((row = mysql_fetch_row(result))) {
-
-        cout << "ID: " << row[0]
-             << " | Message: " << row[1] << endl;
+        if (row.size() >= 2) {
+            cout << "ID: " << row[0]
+                 << " | Message: " << row[1] << endl;
+        }
     }
-
-    mysql_free_result(result);
 }
-

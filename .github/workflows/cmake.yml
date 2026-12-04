@@ -34,3 +34,6 @@ jobs:
 
       - name: Run Input Validation Test
         run: ./build/input_validation_test
+
+      - name: Run Mock Database Test
+        run: ./build/query_executor_mock_test

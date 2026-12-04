@@ -173,3 +173,10 @@ add_executable(event_registration_test
 )
 target_include_directories(event_registration_test PRIVATE include)
 target_link_libraries(event_registration_test ${MARIADB_TARGET})
+# Mock-based QueryExecutor test
+add_executable(query_executor_mock_test
+    tests/query_executor_mock_test.cpp
+    src/QueryExecutor.cpp
+)
+
+target_include_directories(query_executor_mock_test PRIVATE include tests)
